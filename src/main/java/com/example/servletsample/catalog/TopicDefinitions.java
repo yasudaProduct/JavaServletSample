@@ -38,6 +38,18 @@ final class TopicDefinitions {
                 .relatedSamples("url-mapping", "request-response", "filter", "servlet-lifecycle")
                 .build());
 
+        topics.add(Topic.builder("view-to-servlet", TopicGroup.MECHANISM)
+                .title("画面からどの Servlet が呼ばれるか（action・url-pattern・フィルタ）")
+                .summary("JSP に書いた action の 1 行が、どのクラスのどのメソッドを呼ぶのか。"
+                        + "画面と Servlet をつなぐ「同じ文字列」と、その間に割り込むフィルタの通り道を、"
+                        + "クリックとステップ実行で追います。")
+                .readingMinutes(12)
+                .tags("form", "action", "url-pattern", "@WebServlet", "web.xml", "フィルタ",
+                        "doGet", "doPost", "getParameter", "forward", "画面遷移", "逆引き")
+                .relatedSamples("forward-redirect", "url-mapping", "filter", "auth-filter",
+                        "request-parameter", "context-path")
+                .build());
+
         topics.add(Topic.builder("servlet-container", TopicGroup.MECHANISM)
                 .title("Servlet コンテナと WAR（Tomcat は何をしているのか）")
                 .summary("自分で main メソッドを書いていないのに、なぜ Servlet が動くのか。"
