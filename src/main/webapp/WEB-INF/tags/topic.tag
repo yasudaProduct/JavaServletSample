@@ -9,9 +9,18 @@
   タイトル・説明・関連サンプルは
   com.example.servletsample.catalog.TopicDefinitions の登録内容から取得します。
   サンプルページ (t:sample) と違い、デモもソースコードのタブもありません。
+
+  図を動かしたいなど、JavaScript が要るメモだけは scripts を渡します。
+  (scripts を書くときは、本文を <jsp:body> で囲む必要があります)
+
+    <t:topic topicId="view-to-servlet">
+      <jsp:attribute name="scripts"><script> ... </script></jsp:attribute>
+      <jsp:body> ... 本文 ... </jsp:body>
+    </t:topic>
 --%>
 <%@ tag pageEncoding="UTF-8" trimDirectiveWhitespaces="true" %>
 <%@ attribute name="topicId" required="true" type="java.lang.String" %>
+<%@ attribute name="scripts" fragment="true" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
@@ -35,6 +44,10 @@
   <jsp:attribute name="breadcrumb">
     <li class="breadcrumb-item"><a href="${ctx}/topics">座学メモ</a></li>
     <li class="breadcrumb-item active" aria-current="page">${fn:escapeXml(topic.title)}</li>
+  </jsp:attribute>
+
+  <jsp:attribute name="scripts">
+    <c:if test="${not empty scripts}"><jsp:invoke fragment="scripts" /></c:if>
   </jsp:attribute>
 
   <jsp:body>

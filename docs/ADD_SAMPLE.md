@@ -467,6 +467,25 @@ try (Connection con = dataSource.getConnection()) { ... }</code></pre>
 見出し・パンくず・タグ・関連サンプル・前後リンクは `WEB-INF/tags/topic.tag` が作ります。
 JSP に書くのは**本文だけ**です。表は解説タブと同じ `table table-sm table-bordered doc-table` が使えます。
 
+図を動かすなど JavaScript が要るときは、サンプルと同じように `scripts` を渡します。
+このときは本文を `<jsp:body>` で囲みます（実例: `topics/view-to-servlet.jsp`）。
+
+```jsp
+<t:topic topicId="connection-pool">
+  <jsp:attribute name="scripts">
+    <script> ... </script>
+  </jsp:attribute>
+  <jsp:body>
+    <h2>見出し</h2>
+    ...
+  </jsp:body>
+</t:topic>
+```
+
+> JSP の中の JavaScript ではテンプレートリテラル（`` `${...}` ``）が EL とぶつかるので使いません。
+> 動かす中身（コードや説明）は HTML に書いておき、JavaScript は「どれを見せるか」の切り替えだけにすると、
+> JavaScript が動かない環境でも読み物として読めます。
+
 ### 2. カタログに登録する
 
 `TopicDefinitions.define()` に 1 件足します。
